@@ -1,186 +1,231 @@
-# Bike Rental System
+# RideFlow – Full-Stack Bike Rental Platform
 
-A full-stack bike rental platform with separate user and admin interfaces.
+A full-stack online bike rental platform that allows customers to explore bikes, make bookings and complete payments, while providing administrators with a dedicated dashboard to manage bikes, bookings, users and payments.
+
+Built using **React, Spring Boot, MySQL and Razorpay**, RideFlow demonstrates full-stack development, REST API integration, authentication and payment gateway integration.
 
 ## Features
 
-### User Frontend (Port 5173)
-- Browse and search bikes
-- User authentication (signup/login)
-- Book bikes with date selection
-- View booking history
-- Cancel bookings
+### Customer Application
+- Browse and explore available bikes.
+- Search and select bikes for rental.
+- User registration and login.
+- Secure JWT-based authentication.
+- Book bikes by selecting rental dates.
+- Complete payments through Razorpay.
+- View booking history.
+- Cancel bookings.
 
-### Admin Panel (Port 5174)
-- Admin authentication
-- Bike management (CRUD operations)
-- View and manage all bookings
-- View all users
-- Analytics dashboard
+### Admin Dashboard
+- Secure administrator login.
+- Dashboard with booking and business analytics.
+- Add, update and delete bikes.
+- View and manage customer bookings.
+- Manage registered users.
+- Monitor payment records and payment statuses.
 
-### Backend (Port 8080)
-- Spring Boot REST API
-- JWT authentication
-- Role-based access control (USER, ADMIN)
-- MySQL database
+### Backend
+- RESTful APIs built using Spring Boot.
+- JWT-based authentication.
+- Role-based authorization for customers and administrators.
+- MySQL database integration.
+- BCrypt password hashing.
+- Booking and payment management.
+- Razorpay payment gateway integration.
 
-## Setup Instructions
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Customer Frontend | React, Vite, JavaScript, CSS |
+| Admin Frontend | React, Vite, JavaScript, CSS |
+| Backend | Java 21, Spring Boot |
+| Database | MySQL 8 |
+| Authentication | JWT, BCrypt |
+| Payment Gateway | Razorpay |
+| Build Tool | Maven |
+| Version Control | Git, GitHub |
+
+## Project Architecture
+
+```text
+RideFlow/
+│
+├── frontend/                 # Customer application
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── admin-frontend/           # Admin dashboard
+│   ├── src/
+│   │   └── components/
+│   └── package.json
+│
+├── backend/                  # Spring Boot application
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/rideflow/bikerental/
+│   │   │   └── resources/
+│   │   └── test/
+│   ├── pom.xml
+│   └── mvnw.cmd
+│
+├── .gitignore
+└── README.md
+```
+
+## Getting Started
 
 ### Prerequisites
-- Java 21
-- Node.js (latest)
-- MySQL
-- Maven
 
-### Database Setup
+Install the following before running the project:
 
-1. Create MySQL database:
+- Java Development Kit (JDK) 21
+- Node.js and npm
+- MySQL 8
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Vdevdath/RideFlow.git
+cd RideFlow
+```
+
+### 2. Database Configuration
+
+Create the MySQL database:
+
 ```sql
 CREATE DATABASE bike_rental_db;
 ```
 
-2. Set environment variable for MySQL password:
-```bash
-export DB_PASSWORD=your_mysql_password
+Configure the required environment variables for your local MySQL database, JWT secret and Razorpay test credentials.
+
+For Windows PowerShell, for example:
+
+```powershell
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = "your_mysql_password"
+$env:JWT_SECRET = "your_base64_encoded_secret"
+$env:RAZORPAY_KEY_ID = "your_razorpay_test_key"
+$env:RAZORPAY_KEY_SECRET = "your_razorpay_test_secret"
 ```
-(On Windows: `set DB_PASSWORD=your_mysql_password`)
 
-### Backend Setup
+Use your own credentials. Never commit passwords, secret keys or private configuration files to GitHub.
 
-1. Navigate to backend directory:
-```bash
+Refer to `backend/src/main/resources/application.properties.example` for the configuration template.
+
+Create your local `application.properties` from that template and ensure the environment variables are configured before starting the backend.
+
+### 3. Run the Backend
+
+Open a terminal:
+
+```powershell
 cd backend
+.\mvnw.cmd spring-boot:run
 ```
 
-2. Build and run:
-```bash
-mvn spring-boot:run
-```
+Backend URL:
 
-The backend will start on `http://localhost:8080`
+`http://localhost:8080`
 
+### 4. Run the Customer Frontend
 
-### User Frontend Setup
+Open another terminal:
 
-1. Navigate to frontend directory:
 ```bash
 cd frontend
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-3. Run development server:
-```bash
 npm run dev
 ```
 
-The user frontend will start on `http://localhost:5173`
+Customer application:
 
-### Admin Frontend Setup
+`http://localhost:5173`
 
-1. Navigate to admin-frontend directory:
+### 5. Run the Admin Dashboard
+
+Open another terminal:
+
 ```bash
 cd admin-frontend
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-3. Run development server:
-```bash
 npm run dev
 ```
 
-The admin panel will start on `http://localhost:5174`
+Admin dashboard:
 
-## API Endpoints
+`http://localhost:5174`
+
+All three services must be running for the complete application workflow.
+
+## API Overview
+
+The backend exposes REST APIs for the following operations:
+
+| Module | Operations |
+|---|---|
+| Authentication | Registration and login |
+| Bikes | Retrieve, add, update and delete bikes |
+| Bookings | Create, retrieve, cancel and manage bookings |
+| Payments | Payment order creation and verification |
+| Administration | User management and analytics |
 
 ### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login user
+- `POST /api/auth/register` – Register a new customer.
+- `POST /api/auth/login` – Authenticate a user.
 
-### Bikes (Public)
-- `GET /api/bikes` - Get all bikes
-- `GET /api/bikes/{id}` - Get bike by ID
-
-### Bikes (Admin only)
-- `POST /api/bikes` - Add new bike
-- `PUT /api/bikes/{id}` - Update bike
-- `DELETE /api/bikes/{id}` - Delete bike
+### Bikes
+- `GET /api/bikes` – Retrieve available bikes.
+- `GET /api/bikes/{id}` – Retrieve a bike by ID.
+- `POST /api/bikes` – Add a bike (Admin).
+- `PUT /api/bikes/{id}` – Update a bike (Admin).
+- `DELETE /api/bikes/{id}` – Delete a bike (Admin).
 
 ### Bookings
-- `POST /api/bookings` - Create booking (authenticated)
-- `GET /api/bookings/my-bookings` - Get user's bookings (authenticated)
-- `GET /api/bookings` - Get all bookings (admin only)
-- `PUT /api/bookings/{id}/status` - Update booking status (admin only)
-- `PUT /api/bookings/{id}/cancel` - Cancel booking (authenticated)
+- `POST /api/bookings` – Create a booking.
+- `GET /api/bookings/my-bookings` – Retrieve customer bookings.
+- `GET /api/bookings` – Retrieve all bookings (Admin).
+- `PUT /api/bookings/{id}/status` – Update booking status (Admin).
+- `PUT /api/bookings/{id}/cancel` – Cancel a booking.
 
-### Admin
-- `GET /api/admin/users` - Get all users (admin only)
-- `GET /api/admin/analytics` - Get analytics (admin only)
+### Administration
+- `GET /api/admin/users` – Retrieve registered users.
+- `GET /api/admin/analytics` – Retrieve dashboard analytics.
 
-## Testing the System
+## Security
 
-1. **Start all services**:
-   - Backend (port 8080)
-   - User frontend (port 5173)
-   - Admin frontend (port 5174)
+RideFlow implements several security measures:
 
-2. **Test user flow**:
-   - Go to `http://localhost:5173`
-   - Click "Sign Up" and create a new user account
-   - Login with your credentials
-   - Browse bikes and click "Book ride" on any bike
-   - Select dates and confirm booking
-   - Click "My Bookings" to see your booking history
+- JWT-based authentication.
+- Role-based access control.
+- BCrypt password hashing.
+- Protected administrative endpoints.
+- Environment-based configuration for sensitive credentials.
+- Razorpay payment verification.
 
-3. **Test admin flow**:
-   - Go to `http://localhost:5174`
-   - Login with admin credentials
-   - View analytics dashboard
-   - Add/edit/delete bikes
-   - View all bookings
-   - View all users
-   - Update booking status
+**Note:** The repository does not contain production credentials. Configure your own local environment variables before running the application.
 
-## Security Notes
+## Future Improvements
 
-- JWT tokens are used for authentication
-- Tokens expire after 24 hours
-- Passwords are hashed using BCrypt
-- Admin endpoints are protected with role-based access control
-- In production, change the JWT secret in `application.properties`
+- Cloud deployment of frontend and backend services.
+- Cloud-hosted database integration.
+- Automated testing and CI/CD pipeline.
+- Enhanced booking and availability management.
+- Production payment gateway configuration.
 
-## Project Structure
+## Author
 
-```
-Bike Rental System/
-├── backend/                 # Spring Boot backend
-│   ├── src/main/java/
-│   │   ├── auth/            # Authentication controllers
-│   │   ├── admin/           # Admin endpoints
-│   │   ├── bike/            # Bike entities and controllers
-│   │   ├── booking/         # Booking entities and controllers
-│   │   ├── user/            # User entities and repositories
-│   │   └── security/        # JWT and Security config
-│   └── src/main/resources/
-│       └── application.properties
-├── frontend/                # React user frontend
-│   └── src/
-│       ├── App.jsx          # Main component with auth & booking
-│       └── App.css
-└── admin-frontend/          # React admin panel
-    └── src/
-        ├── components/
-        │   ├── Login.jsx
-        │   ├── Dashboard.jsx
-        │   ├── BikeManagement.jsx
-        │   ├── BookingManagement.jsx
-        │   └── UserManagement.jsx
-        └── App.jsx
+**Devdath Vinod**
+
+B.Tech Computer Science and Engineering
+
+GitHub: [Vdevdath](https://github.com/Vdevdath)
+
+---
+
+*RideFlow – Making bike rentals simpler through technology.*
 ```
