@@ -1,0 +1,21 @@
+
+# Application Configuration
+spring.application.name=bike-rental-backend
+
+# MySQL Database Configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/bike_rental_db
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD}
+
+# Hibernate / JPA Configuration
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# JWT Authentication Configuration
+jwt.secret=${JWT_SECRET}
+jwt.expiration=86400000
+
+# Razorpay Payment Gateway Configuration
+razorpay.key-id=${RAZORPAY_KEY_ID}
+razorpay.key-secret=${RAZORPAY_KEY_SECRET}

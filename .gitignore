@@ -1,0 +1,23 @@
+﻿# Node.js dependencies and build output
+**/node_modules/
+**/dist/
+
+# Java and Maven build output
+**/target/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Backend configuration - keep private until reviewed
+backend/src/main/resources/application.properties
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

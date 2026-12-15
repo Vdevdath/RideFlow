@@ -1,0 +1,724 @@
+/* RideFlow Admin theme
+   Matches the customer frontend's ink / lime / warm-paper palette.
+   Import this stylesheet after the admin app's existing styles. */
+
+:root {
+  color-scheme: light;
+  --rf-ink: #18231f;
+  --rf-muted: #6d7771;
+  --rf-lime: #d7f36a;
+  --rf-lime-hover: #bfe44b;
+  --rf-paper: #fafbf7;
+  --rf-soft: #f0f3e9;
+  --rf-line: #e8ebe4;
+  --rf-danger: #b93832;
+  --rf-danger-bg: #fff0ee;
+  --rf-success: #315d35;
+  --rf-success-bg: #edf6e7;
+  --rf-shadow: 0 12px 36px rgba(27, 39, 30, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--rf-ink);
+  background: var(--rf-paper);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: block;
+  text-align: left;
+  border: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  transition: background-color 160ms ease, color 160ms ease,
+    border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(140, 172, 32, 0.55);
+  outline-offset: 3px;
+}
+
+/* Admin sign-in */
+.login-container {
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(215, 243, 106, 0.22), transparent 30%),
+    radial-gradient(circle at 90% 88%, rgba(215, 243, 106, 0.18), transparent 28%),
+    var(--rf-paper);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  padding: clamp(28px, 5vw, 44px);
+  border: 1px solid var(--rf-line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--rf-shadow);
+  text-align: left;
+}
+
+.login-card h1 {
+  margin: 0 0 8px;
+  color: var(--rf-ink);
+  font-size: clamp(27px, 4vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+  text-align: center;
+}
+
+.login-card > p {
+  margin: 0 0 28px;
+  color: var(--rf-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.error-message {
+  margin: 0 0 22px;
+  padding: 13px 15px;
+  border: 1px solid #f4d2cd;
+  border-radius: 10px;
+  color: var(--rf-danger);
+  background: var(--rf-danger-bg);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.form-group label {
+  color: var(--rf-ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #dce2d7;
+  border-radius: 9px;
+  color: var(--rf-ink);
+  background: #fff;
+  font-size: 14px;
+  box-shadow: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #929b91;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #9bb83b;
+  box-shadow: 0 0 0 3px rgba(215, 243, 106, 0.28);
+}
+
+.login-button,
+.submit-button,
+.add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--rf-ink);
+  background: var(--rf-lime);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+.login-button:hover:not(:disabled),
+.submit-button:hover:not(:disabled),
+.add-button:hover:not(:disabled) {
+  background: var(--rf-lime-hover);
+  transform: translateY(-1px);
+}
+
+.login-button:disabled,
+.submit-button:disabled,
+.add-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.login-footer {
+  margin-top: 24px;
+  padding-top: 19px;
+  border-top: 1px solid var(--rf-line);
+  text-align: center;
+}
+
+.login-footer p {
+  margin: 0;
+  color: #879087;
+  font-size: 11px;
+}
+
+/* Admin dashboard layout */
+.dashboard {
+  min-height: 100vh;
+  color: var(--rf-ink);
+  background: var(--rf-paper);
+}
+
+.dashboard-header {
+  padding: 20px clamp(20px, 4vw, 48px);
+  color: #fff;
+  background: var(--rf-ink);
+  box-shadow: 0 4px 18px rgba(24, 35, 31, 0.08);
+}
+
+.header-content {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.7px;
+}
+
+.dashboard-header h1::after {
+  content: ".";
+  color: var(--rf-lime);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.user-info span {
+  color: #d1d8d0;
+  font-size: 13px;
+}
+
+.logout-button {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--rf-ink);
+  background: var(--rf-lime);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: var(--rf-lime-hover);
+  transform: translateY(-1px);
+}
+
+.analytics-grid {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px clamp(20px, 4vw, 48px) 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.analytics-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 23px;
+  border: 1px solid var(--rf-line);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(27, 39, 30, 0.035);
+}
+
+.analytics-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--rf-lime);
+}
+
+.analytics-card h3 {
+  margin: 0 0 9px;
+  color: var(--rf-muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.analytics-value {
+  color: var(--rf-ink);
+  font-size: clamp(27px, 3vw, 35px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.tabs {
+  width: calc(100% - 2 * clamp(20px, 4vw, 48px));
+  max-width: 1344px;
+  margin: 30px auto 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--rf-line);
+}
+
+.tab {
+  flex: 0 0 auto;
+  margin: 0 0 -1px;
+  padding: 13px 17px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px 8px 0 0;
+  color: var(--rf-muted);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--rf-ink);
+  background: rgba(215, 243, 106, 0.13);
+}
+
+.tab.active {
+  color: var(--rf-ink);
+  border-bottom-color: #94b52a;
+  background: rgba(215, 243, 106, 0.18);
+}
+
+.tab-content {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 26px clamp(20px, 4vw, 48px) 48px;
+}
+
+.loading {
+  padding: 42px 18px;
+  color: var(--rf-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Management cards and section headers */
+.bike-management,
+.booking-management,
+.user-management {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 28px);
+  border: 1px solid var(--rf-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--rf-shadow);
+}
+
+.section-header {
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.section-header h2 {
+  margin: 0;
+  color: var(--rf-ink);
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -0.55px;
+}
+
+/* Add/edit bike modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(24, 35, 31, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: clamp(22px, 4vw, 34px);
+  border: 1px solid rgba(232, 235, 228, 0.9);
+  border-radius: 17px;
+  background: var(--rf-paper);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+  margin: 0 0 22px;
+  color: var(--rf-ink);
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -0.5px;
+}
+
+.bike-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.form-actions {
+  margin-top: 7px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.form-actions .cancel-button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #dce2d7;
+  border-radius: 9px;
+  color: var(--rf-ink);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.form-actions .cancel-button:hover {
+  background: var(--rf-soft);
+}
+
+/* Tables shared by Bikes, Bookings and Users */
+.bike-table-container,
+.booking-table-container,
+.user-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rf-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.bike-table,
+.booking-table,
+.user-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.bike-table th,
+.bike-table td,
+.booking-table th,
+.booking-table td,
+.user-table th,
+.user-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--rf-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.bike-table th,
+.booking-table th,
+.user-table th {
+  color: #566157;
+  background: #f3f5ee;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bike-table td,
+.booking-table td,
+.user-table td {
+  color: #455047;
+  background: #fff;
+  font-size: 12px;
+}
+
+.bike-table tbody tr:last-child td,
+.booking-table tbody tr:last-child td,
+.user-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bike-table tbody tr:hover td,
+.booking-table tbody tr:hover td,
+.user-table tbody tr:hover td {
+  background: #fbfcf8;
+}
+
+/* Action buttons */
+.edit-button,
+.delete-button,
+.complete-button,
+.booking-management .cancel-button {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.edit-button {
+  margin-right: 7px;
+  color: var(--rf-ink);
+  border-color: #dfe7c8;
+  background: #f2f7df;
+}
+
+.edit-button:hover {
+  background: #e6f0c1;
+}
+
+.delete-button,
+.booking-management .cancel-button {
+  color: var(--rf-danger);
+  border-color: #f3d5d0;
+  background: #fff4f2;
+}
+
+.delete-button:hover,
+.booking-management .cancel-button:hover {
+  background: #ffe6e1;
+}
+
+.complete-button {
+  margin-right: 7px;
+  color: var(--rf-success);
+  border-color: #d9e8d1;
+  background: var(--rf-success-bg);
+}
+
+.complete-button:hover {
+  background: #dfefd6;
+}
+
+/* Status/role badges */
+.status,
+.role {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-confirmed,
+.role-admin {
+  color: #42591a;
+  border-color: #e1edbd;
+  background: #f0f7dc;
+}
+
+.status-cancelled {
+  color: #a13730;
+  border-color: #f2d7d2;
+  background: #fff0ee;
+}
+
+.status-completed,
+.role-user {
+  color: #53685a;
+  border-color: #dfe7df;
+  background: #eef3ed;
+}
+
+/* General empty/feedback states if the screens render them */
+.empty-state,
+.no-results {
+  padding: 42px 20px;
+  color: var(--rf-muted);
+  text-align: center;
+}
+
+/* Medium screens */
+@media (max-width: 900px) {
+  .analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-header {
+    padding-top: 17px;
+    padding-bottom: 17px;
+  }
+
+  .tabs {
+    margin-top: 24px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .login-container {
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+
+  .header-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .user-info {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr;
+    padding-top: 22px;
+  }
+
+  .tab-content {
+    padding-top: 20px;
+  }
+
+  .tabs {
+    width: calc(100% - 32px);
+  }
+
+  .tab {
+    padding: 12px 13px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .bike-management,
+  .booking-management,
+  .user-management {
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .section-header {
+    align-items: flex-start;
+  }
+
+  .form-actions > button {
+    flex: 1;
+  }
+
+}
