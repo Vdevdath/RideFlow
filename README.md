@@ -59,19 +59,6 @@ mvn spring-boot:run
 
 The backend will start on `http://localhost:8080`
 
-### Create Admin User
-
-After the backend starts, you need to create an admin user in the database:
-
-```sql
-INSERT INTO users (email, password, name, phone, role)
-VALUES ('devdath@rideflow.com', '$2a$10$D3V4tH.7uP8qZ5Y9W1xKROe6X2f4LmN5oP9qR8sT3uV7wX1yZ2aC', 'Devdath', '9876543210', 'ADMIN');
-```
-
-This creates an admin user with:
-- Email: `devdath@rideflow.com`
-- Name: `Devdath`
-- Password: `devdathvinod123`
 
 ### User Frontend Setup
 
@@ -154,9 +141,7 @@ The admin panel will start on `http://localhost:5174`
 
 3. **Test admin flow**:
    - Go to `http://localhost:5174`
-   - Login with admin credentials:
-     - Email: `devdath@rideflow.com`
-     - Password: `Devdathvinod123`
+   - Login with admin credentials
    - View analytics dashboard
    - Add/edit/delete bikes
    - View all bookings
