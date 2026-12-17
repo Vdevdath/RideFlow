@@ -4,6 +4,17 @@ A full-stack online bike rental platform that allows customers to explore bikes,
 
 Built using **React, Spring Boot, MySQL and Razorpay**, RideFlow demonstrates full-stack development, REST API integration, authentication and payment gateway integration.
 
+## 📸 Project Screenshots
+
+### Customer Homepage
+![RideFlow Customer Homepage](screenshots/homepage.png)
+
+### Bike Listings
+![RideFlow Bike Listings](screenshots/bike-listing.png)
+
+### Admin Dashboard
+![RideFlow Admin Dashboard](screenshots/admin-dashboard.png)
+
 ## Features
 
 ### Customer Application
